@@ -52,3 +52,10 @@ results/*
 # keep zip/plots out of git
 results/**/plots/
 results/**/run_bundle.zip
+
+
+data/raw/
+data/interim/
+data/processed/
+*.sqlite
+*.csv
