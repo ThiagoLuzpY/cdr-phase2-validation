@@ -1,151 +1,79 @@
-# Core Distinguishability Relativity (CDR): Phase I Validation
+# Core Distinguishability Relativity (CDR)
 
-**Status:** Phase I ✅ **COMPLETE (7/7 gates PASS)** | Phase II (empirical validation) in planning
+**Status:**
+- Phase I ✅ COMPLETE (7/7 gates PASS)
+- Phase II.1A (Empirical validation – energy systems) ✅ COMPLETE
+- Phase II.1B (Empirical validation – neurodynamics) 🚧 IN PROGRESS
 
 ---
 
 ## What is CDR?
 
-CDR is a **pre-registered framework for detecting information-driven selection bias** in observed dynamics without ensnaring yourself in p-hacking or circular reasoning.
+**Core Distinguishability Relativity (CDR)** is a pre-registered framework designed to detect **information-driven selection bias in observed dynamics** without falling into common statistical pitfalls such as p-hacking, circular reasoning, or model over-flexibility.
 
-### Simple version:
+The framework focuses on answering a fundamental scientific question:
 
-When you observe a system (EEG, quantum RNG, neural activity), how do you know if what you're seeing is:
+> When we observe a dynamic system, how do we know whether a detected pattern is a real causal effect or merely an artifact of noise or modeling assumptions?
 
-- **Real effect** (selection bias is happening)
-- **Statistical artifact** (just noise)
-- **Model misspecification** (your baseline assumption is wrong)
+CDR addresses this through:
 
-### CDR answers this by:
+- **Pre-registered hypotheses**
+- **Mandatory validation gates**
+- **Adversarial and structural controls**
+- **Out-of-sample generalization tests**
 
-1. **Pre-registering** your hypothesis before looking at data
-2. **Running 7 mandatory validation gates** (G1–G7) instead of just p-values
-3. **Using negative controls** (time-shuffle, adversarial baseline, out-of-sample) to catch artifacts
-4. **Being transparent** about what you can and cannot conclude
+Instead of relying solely on p-values, CDR requires **multiple orthogonal validation gates** to pass before any claim can be considered detectable.
 
 ---
 
-## Phase I: Toy-Model Validation ✅
+## Project Roadmap
 
-We validate CDR on a **2-component Ising conditional kernel** where we control everything:
+The CDR validation program is divided into four empirical phases.
 
-- Ground-truth selection parameter `epsilon` is known (we set it)
-- State space is small and enumerable (2 binary components = 4 states)
-- No confounders, no real-world mess
-
-**Result:** All 7 gates pass. Method works in controlled conditions.
-
-### What this means:
-
-✅ Protocol is operationally valid  
-✅ Detection works when effect is real (H₁: epsilon > 0)  
-✅ Detection rejects when no effect (H₀: epsilon = 0)  
-✅ Controls collapse appropriately  
-
-❌ Does NOT prove consciousness causes RNG deviation (Phase II tests that)  
-❌ Does NOT prove CDR is better than alternatives (comparative study needed)  
+| Phase       | Objective                                             | Status         |
+|-------------|-------------------------------------------------------|----------------|
+| Phase I     | Toy-model validation (controlled system)              | ✅ Complete     |
+| Phase II.1A | Real-world validation on physical infrastructure data | ✅ Complete     |
+| Phase II.1B | Validation in complex neural systems (fMRI)           | 🚧 In progress |
+| Phase II.2  | Validation in large-scale human mobility systems      | Planned        |
+| Phase III   | Laboratory experiments (EEG / RNG)                    | Planned        |
 
 ---
 
-## Phase II: Empirical Validation (Planned)
+## Phase I — Toy Model Validation (Completed)
 
-**Hypothesis:** Consciousness (measured via EEG) drives information-driven selection in quantum RNG output.
+Phase I validates the CDR framework in a **fully controlled environment** using a small enumerated system.
 
-- **Data:** 20–30 meditators + 20–30 controls, EEG + quantum RNG, pre-registered protocol
-- **Timeline:** 12 months
+**Model used:**
+- 2-component Ising conditional kernel
+- Binary state variables
+- Known ground-truth coupling parameter ε
 
----
-
-## Project Structure
+**State space:**
 ```
-cdr-phase1-validation/
-├── config/
-│   ├── __init__.py
-│   └── phase1_config.py                # Pre-registered hyperparameters
-│
-├── results/
-│   ├── _test_phase1_plus/              # Test runs (temporary)
-│   ├── golden_run_phase1_plus_v1/      # Reproducible artifact bundle
-│   └── phase1_plus_full/               # Full Phase I+ validation results
-│
-├── scripts/
-│   ├── __init__.py
-│   ├── make_audit_bundle.py            # Generate Zenodo-ready audit package
-│   └── run_phase1_plus_full.py         # Run complete Phase I+ validation
-│
-├── src/
-│   ├── __init__.py
-│   ├── adversarial_kernel.py           # Adversarial baseline flexibility tests
-│   ├── artifacts.py                    # Save JSON, plots, manifests
-│   ├── controls.py                     # Time-shuffle, surrogates, control procedures
-│   ├── estimators.py                   # MLE for epsilon
-│   ├── ising_kernel.py                 # Ising 2-component kernel
-│   ├── model_selection.py              # Model comparison utilities
-│   ├── phase1_plus_runner.py           # Phase I+ full orchestrator
-│   ├── phase1_runner.py                # Phase I basic orchestrator
-│   ├── statistics.py                   # Fisher, Hessian, rank, conditioning
-│   └── validators.py                   # Gates G1–G7
-│
-├── tests/
-│   ├── __init__.py
-│   ├── test_controls.py                # Unit tests for controls
-│   ├── test_estimators.py              # Unit tests for estimators
-│   ├── test_ising.py                   # Unit tests for Ising kernel
-│   ├── test_phase1_plus_runner.py      # Integration tests
-│   ├── test_statistics.py              # Unit tests for statistics
-│   └── test_validators.py              # Unit tests for gates
-│
-├── .gitignore                          # Git exclusions
-├── main.py                             # Entry point
-├── README.md                           # This file
-└── requirements.txt                    # Python dependencies
+2 components × binary states → 4 possible states
 ```
 
----
+This allows full control of the generative process.
 
-## Installation
+### Phase I Gates
 
-### Requirements
+Seven validation gates were defined:
 
-- Python 3.8+
-- numpy, scipy, pandas, matplotlib
+| Gate | Meaning                                         |
+|------|-------------------------------------------------|
+| G1   | H₀ recovery (ε = 0 detected correctly)          |
+| G2   | H₁ recovery (ε > 0 recovered correctly)         |
+| G3   | Control collapse (time-shuffle destroys signal) |
+| G4   | Parameter identifiability                       |
+| G5   | Stability under configuration perturbations     |
+| G6   | Adversarial baseline robustness                 |
+| G7   | Out-of-sample generalization                    |
 
-### Setup
-
-```bash
-# Clone repository
-git clone https://github.com/ThiagoLuzpY/cdr-phase1-validation.git
-cd cdr-phase1-validation
-
-# Create virtual environment
-python -m venv .venv
-
-# Activate (Windows)
-.venv\Scripts\activate
-
-# Activate (Mac/Linux)
-source .venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
----
-
-## Quick Start
-
-### Run Phase I validation (reproduces 7/7 gates PASS)
-
-```bash
-cd cdr-phase1-validation
-python -m src.phase1_runner
-```
-
-**Expected output:**
-
+**Result:**
 ```
 CDR Phase I+ — Gates G1–G7
-────────────────────────────────────────────
+────────────────────────────
 G1_H0_recovery: PASS
 G2_H1_recovery: PASS
 G3_controls_collapse: PASS
@@ -153,166 +81,345 @@ G4_identifiability: PASS
 G5_stability: PASS
 G6_adversarial: PASS
 G7_out_of_sample: PASS
+────────────────────────────
+FINAL: PASS
+```
+
+---
+
+## Phase II — Empirical Validation
+
+Phase II moves the framework from toy models to **real-world observational systems**.
+
+The goal is to verify that the method:
+
+1. Detects reweighting when it exists
+2. Does not detect false positives in physical systems
+3. Remains stable under realistic data conditions
+
+---
+
+## Phase II.1A — Energy Infrastructure Validation (Completed)
+
+**Dataset:** Open Power System Data (OPSD)
+
+**Variables used:**
+- Electricity load
+- Wind generation
+- Solar generation
+- Day-ahead electricity price
+
+**Time resolution:**
+```
+1 hour intervals
+8760 observations (1 year: 2019-01-01 to 2019-12-31)
+Region: Germany/Luxembourg grid (DE_LU)
+```
+
+### Method
+
+The system state was constructed from discretized energy variables:
+```
+state = (load_bin, wind_bin, solar_bin, price_bin)
+```
+
+Transitions between states were modeled using:
+```
+P(s_{t+1} | s_t)
+```
+
+The empirical baseline kernel:
+```
+P₀(s_{t+1} | s_t) ~ Dirichlet(α)
+```
+
+The CDR hypothesis introduces a reweighting parameter:
+```
+P(s_{t+1} | s_t) ∝ P₀(s_{t+1} | s_t) · exp(ε Φ(s_t, s_{t+1}))
+```
+
+Where:
+```
+ε = information-driven selection parameter
+Φ = distinguishability feature function
+```
+
+**Discretization:**
+- 3 bins per variable (quantiles: 0.33, 0.66)
+- Total state space: 3⁴ = 81 states
+- Missing data policy: drop (final dataset: 8740 rows)
+
+**Epsilon grid:**
+```
+ε ∈ [0.00, 0.01, 0.02, ..., 0.80] (81 points)
+```
+
+### Phase II.1A Gates
+
+| Gate | Meaning                                          |
+|------|--------------------------------------------------|
+| F1   | Injection recovery (method recovers simulated ε) |
+| F2   | Control collapse (domain-specific surrogates)    |
+| F3   | Train/test generalization (75/25 split)          |
+| F5   | Discretization sensitivity (bins=3 vs bins=4)    |
+
+**Result:**
+```
+CDR Phase II — Gates
+────────────────────────────────
+F1_injection_recovery: PASS
+  eps_hat: 0.30, eps_true: 0.30, error: 0.0
+  
+F2_controls_collapse: PASS
+  Collapse controls (seasonal-aware):
+    - weekly_blocks: ε = 0.00 ✅
+    - seasonal_strata: ε = 0.00 ✅
+  median_eps_controls: 0.00
+  fraction_below_tol: 1.00 (100%)
+  
+  Stress controls (diagnostic):
+    - rows_shuffle: ε = 0.48
+    - columns_shuffle: ε = 0.32
+    
+F3_holdout_generalization: PASS
+  eps_train: 0.00, eps_test: 0.00
+  abs_delta: 0.00
+  
+F5_sensitivity: PASS
+  eps_bins3: 0.00, eps_bins4: 0.00
+  abs_delta: 0.00
+────────────────────────────────
 FINAL: PASS ✅
 ```
 
-Results saved to `results/phase1_plus_full/`.
+### Key Findings
 
-### Run tests
+**1. Framework Validation:**
+- CDR successfully recovered injected reweighting (F1: ε_injected = 0.30, ε_recovered = 0.30, error = 0.0)
+- Domain-specific negative controls collapsed appropriately (F2: 100% of collapse controls → ε ≈ 0)
+- Estimator generalized across temporal holdout (F3: train/test consistency)
+- Results stable under discretization changes (F5: bins=3 vs bins=4)
 
-```bash
-pytest tests/ -v
+**2. OPSD Findings:**
+- German electrical grid (2019) exhibits **ε ≈ 0.0** (no detectable structural selection)
+- This is expected for highly regulated energy systems with centralized economic dispatch
+- Result validates framework's ability to correctly identify **null cases**
+
+**3. Surrogate Design:**
+- Seasonal-aware surrogates (preserving hour-of-day, day-of-week structure) are essential for energy systems
+- Aggressive surrogates (rows_shuffle, columns_shuffle) create non-physical regimes and should be used only as stress tests
+
+---
+
+## Phase II.1B — Neural Dynamics Validation (In Progress)
+
+**Next step:** Apply the same CDR pipeline to **neural activity dynamics**.
+
+**Dataset candidates:**
+- Human Connectome Project (HCP)
+- OpenNeuro fMRI datasets
+
+**System state construction:**
+```
+state = (DMN, Salience, Visual, Motor, ...)
+```
+
+This domain introduces:
+- Nonlinear dynamics
+- Adaptive feedback
+- Complex state transitions
+
+making it an ideal testbed for the CDR framework.
+
+---
+
+## Phase II.2 — Large-Scale Human Systems (Planned)
+
+Future validation will examine:
+- Traffic flow systems (PeMS)
+- Urban mobility networks (Citi Bike)
+
+These systems exhibit **collective human dynamics** and may present different statistical structures than physical infrastructure.
+
+---
+
+## Phase III — Laboratory Experiments (Planned)
+
+Controlled experiments combining:
+- EEG recordings
+- Quantum random number generators (QRNG)
+
+**Goal:** Test whether **neural states correlate with deviations in quantum randomness** under a fully pre-registered protocol.
+
+---
+
+## Project Structure
+```
+cdr-phase1-validation/
+│
+├── config/
+│   ├── __init__.py
+│   ├── phase1_config.py
+│   └── phase2_config.py
+│
+├── data/
+│   ├── interim/
+│   ├── processed/
+│   └── raw/
+│       └── opsp/
+│           ├── datapackage.json
+│           ├── README.md
+│           ├── time_series.sqlite
+│           └── time_series_60min_singleindex.csv
+│
+├── results/
+│   ├── golden_run_phase1_plus_v1/
+│   ├── phase2_opsp/
+│   │   ├── bins_specs.json
+│   │   ├── checkpoint_controls.json
+│   │   ├── checkpoint_eps.json
+│   │   ├── data_report.json
+│   │   ├── ll_injection.png
+│   │   ├── ll_test.png
+│   │   ├── ll_train.png
+│   │   ├── phase2_config.json
+│   │   ├── phase2_results.json
+│   │   ├── report.txt
+│   │   └── selection.json
+│   └── .gitkeep
+│
+├── scripts/
+│   ├── __init__.py
+│   ├── make_audit_bundle.py
+│   └── run_phase1_plus_full.py
+│
+├── src/
+│   ├── kernels/
+│   │   ├── empirical_kernel.py
+│   │   └── reweighted_kernel.py
+│   ├── __init__.py
+│   ├── adversarial_kernel.py
+│   ├── artifacts.py
+│   ├── build_states.py
+│   ├── controls.py
+│   ├── controls_phase2.py
+│   ├── discretize.py
+│   ├── estimators.py
+│   ├── ising_kernel.py
+│   ├── model_selection.py
+│   ├── opsp_loader.py
+│   ├── phase1_plus_runner.py
+│   ├── phase1_runner.py
+│   ├── phase2_runner.py
+│   ├── statistics.py
+│   ├── validators.py
+│   └── validators_phase2.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_controls.py
+│   ├── test_estimators.py
+│   ├── test_ising.py
+│   ├── test_phase1_plus_runner.py
+│   ├── test_statistics.py
+│   └── test_validators.py
+│
+├── venv/ (library root)
+│
+├── .gitignore
+├── main.py
+├── README.md
+└── requirements.txt
 ```
 
 ---
 
-## Key Results
+## Installation
 
-### All 7 Gates Pass
+**Requirements:**
+```
+Python 3.8+
+numpy
+scipy
+pandas
+matplotlib
+```
 
-| Gate | Status | Meaning |
-|------|--------|---------|
-| **G1** | ✅ PASS | H₀ (no selection) → ε̂ ≈ 0 |
-| **G2** | ✅ PASS | H₁ (selection present) → ε̂ ≈ 0.3 (true value) |
-| **G3** | ✅ PASS | Time-shuffle control → ε̂ collapses to 0 |
-| **G4** | ✅ PASS | Parameters identifiable (Schur complement ≥ 0.005) |
-| **G5** | ✅ PASS | Stable across minor config perturbations |
-| **G6** | ✅ PASS | Effect not absorbed by flexible baseline |
-| **G7** | ✅ PASS | Generalizes to held-out test data |
+**Setup:**
+```bash
+git clone https://github.com/ThiagoLuzpY/cdr-phase1-validation.git
+cd cdr-phase1-validation
 
-### Reproducibility
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Linux/Mac:
+source .venv/bin/activate
 
-- **Fixed seeds:** H₀ uses seeds 42–61, H₁ uses 100–119
-- **Audit bundle:** SHA-256 hashes in `artifacts_manifest.json`
-- **Pre-registration:** Hyperparameters frozen in `config/phase1_config.py`
-- **Zenodo DOI:** [Pending upload]
-
----
-
-## Methodology
-
-### The CDR Protocol (Simplified)
-
-#### Step 1: Pre-register
-- Specify baseline kernel P₀(I'|I) (Ising transition probs)
-- Specify hypothesis: "Selection present?" (ε > 0)
-- Specify 7 gates that **MUST** pass
-
-#### Step 2: Run experiment
-- Generate/collect trajectories
-- Estimate coupling parameter ε
-- Compute Fisher information matrix
-
-#### Step 3: Apply gates
-- **G1–G2:** Can we recover ε under H₀ and H₁?
-- **G3:** Do negative controls work?
-- **G4–G5:** Are parameters identifiable and stable?
-- **G6–G7:** Is effect real or artifact?
-
-#### Step 4: Binary decision
-- All gates pass? → Effect is detectable
-- Any gate fails? → Method didn't work
+pip install -r requirements.txt
+```
 
 ---
 
-## Limitations (Phase I)
+## Running Phase II (Energy Validation)
+```bash
+python src/phase2_runner.py
+```
 
-### Toy-model scope:
+**Results are saved in:**
+```
+results/phase2_opsp/
+```
 
-✓ 2-component Ising (4 states total)  
-✓ No confounders, no noise beyond trajectory sampling  
-✗ Not consciousness (that's Phase II)  
-✗ Not validated against alternatives (no benchmark)  
-
-### What Phase I proves:
-
-- Method is operationally sound
-- Detection works in controlled conditions
-
-### What Phase I does NOT prove:
-
-- Consciousness causes selection (Phase II tests this)
-- CDR is better than other methods (requires comparative study)
-- Real-world application will work (Phase II will test)
+**Key outputs:**
+- `phase2_results.json` - Complete numerical results
+- `report.txt` - Gate pass/fail summary
+- `ll_train.png`, `ll_test.png`, `ll_injection.png` - Likelihood curves
+- `checkpoint_controls.json` - Intermediate control results
+- `bins_specs.json` - Discretization bin edges
 
 ---
 
-## Phase II: Next Steps
+## Reproducibility
 
-**Hypothesis:** Consciousness (high CFQ from EEG) drives RNG deviation (TSQP connection).
+The pipeline guarantees reproducibility through:
 
-### Data needed:
+- Fixed random seeds (configurable in `phase2_config.py`)
+- Serialized configuration artifacts
+- Saved bin specifications (prevents discretization drift)
+- Likelihood curve plots (visual validation)
+- Checkpoint files (allows resumption after failures)
 
-- 20–30 experienced meditators (high consciousness)
-- 20–30 control group (baseline consciousness)
-- 30 min EEG + quantum RNG per person
-- Pre-registered protocol (OSF registry)
-
-### Expected outcome:
-
-CDR detects selection in meditators but not controls.
-
-### Timeline:
-
-12–18 months
+**All experiments are fully deterministic** given the same config and random seeds.
 
 ---
 
-## How to Contribute / Extend
+## Methodological Inspiration
 
-### For Phase II empirical validation:
-
-1. Pre-register your protocol on OSF (osf.io)
-2. Collect EEG + RNG data
-3. Apply CDR gates
-4. Report results (pass/fail, no p-hacking)
-
-### For methodological improvements:
-
-1. Fork repository
-2. Add new gate or control procedure
-3. Test on toy-model (Phase I)
-4. Submit PR with clear documentation
-
-### For theory extensions:
-
-1. Extend CDR to larger state spaces (n > 2 components)
-2. Generalize to continuous-state systems
-3. Connect to information geometry
+- Popper, K.R. (1959). *The Logic of Scientific Discovery.*
+- Lakatos, I. (1978). *The Methodology of Scientific Research Programmes.*
+- Rosen, R. (1991). *Life Itself: A Categorical Approach to Biology.*
 
 ---
 
 ## References
 
-### Core CDR Papers
+Luz, T. (2026). **Core Distinguishability Relativity: Parts I–IV**. Zenodo. (DOI pending)
 
-- Luz, T. (2026). *Core Distinguishability Relativity: Parts I–IV*. Zenodo. [DOI pending]
-- Petina, A. (2025). *The Minimal Architecture of Distinguishability (ANAM)*. Zenodo.
+Petina, A. (2025). **The Minimal Architecture of Distinguishability (ANAM)**.
 
-### Methodological Inspiration
-
-- Popper, K.R. (1959). *The Logic of Scientific Discovery*. Hutchinson.
-- Lakatos, I. (1978). *The Methodology of Scientific Research Programmes*. Cambridge University Press.
-- Rosen, R. (1991). *Life Itself: A Comprehensive Inquiry*. Columbia University Press.
-
-### Related Work (Consciousness & RNG)
-
-- Radin, D. (2006). *Entangled Minds*. Paraview Press. (Global Consciousness Project)
-- May, E.C., & Utts, J.M. (2022). *Parapsychology: A Handbook for the 21st Century*. McFarland.
+Open Power System Data. (2020). *Time series data for electricity systems*. https://open-power-system-data.org/
 
 ---
 
 ## Citation
-
-If you use CDR in your work, please cite:
-
 ```bibtex
 @software{luz2026cdr,
-  title={Core Distinguishability Relativity: Phase I Validation},
+  title={Core Distinguishability Relativity: Empirical Validation Framework},
   author={Luz, Thiago},
   year={2026},
   url={https://github.com/ThiagoLuzpY/cdr-phase1-validation},
-  doi={[Zenodo DOI pending]}
+  note={Phase I and Phase II.1A complete}
 }
 ```
 
@@ -320,48 +427,30 @@ If you use CDR in your work, please cite:
 
 ## License
 
-**CC0 1.0 Universal (Public Domain)**
+CC0 1.0 Universal (Public Domain)
 
-You are free to use, modify, and distribute this code without restriction.
+This work is dedicated to the public domain. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
 
 ---
 
-## Contact
+## Author
 
-- **Author:** Thiago Luz
-- **Email:** thiago.luz.silva1@gmail.com
-- **GitHub:** https://github.com/ThiagoLuzpY/
-- **Affiliation:** Independent researcher
+**Thiago Luz**  
+Independent Researcher  
+São Gonçalo, Rio de Janeiro, Brazil
+
+**GitHub:** https://github.com/ThiagoLuzpY/  
+**ORCID:** (pending registration)
 
 ---
 
 ## Acknowledgments
 
-- Peer feedback: [Colleagues who reviewed early versions]
-- Computational support: [NumPy, SciPy, Pandas, Matplotlib]
-- Inspiration: Alena V. Petina (ANAM generative architecture)
+Special thanks to:
+- Open Power System Data project for providing high-quality energy infrastructure data
+- The scientific community for open-source tools (NumPy, SciPy, pandas, matplotlib)
 
 ---
 
-## FAQ
-
-**Q: Is this ready for real data?**
-
-A: The *method* is validated in Phase I. Phase II will test on real consciousness + RNG data.
-
-**Q: Why not just use p-values?**
-
-A: P-values don't catch artifact, flexible baseline absorption, or out-of-sample failure. CDR's 7 gates do.
-
-**Q: Can I apply CDR to my domain?**
-
-A: Yes, but you'll need to: (1) define your baseline kernel P₀, (2) implement gates for your state space, (3) pre-register. Phase II protocol template coming soon.
-
-**Q: What's the connection to TSQP?**
-
-A: TSQP is the *hypothesis* (consciousness modulates quantum RNG). CDR is the *method* to test it. Phase II combines both.
-
----
-
-**Last updated:** February 2026  
-**Status:** Phase I complete. Phase II planning in progress.
+**Last updated:** March 2026  
+**Status:** Phase I complete ✅ | Phase II.1A complete ✅ | Phase II.1B in progress 🚧
