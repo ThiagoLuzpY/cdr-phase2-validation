@@ -59,8 +59,10 @@ class GatesPhase2:
     inj_eps_true: float = 0.30
     inj_tol_abs: float = 0.05
 
-    # controle continua rigoroso — apenas explícito
+    # limiar para colapso dos controles
     controls_tol: float = 0.05
+
+    # fração mínima de controles que devem colapsar
     controls_required_fraction: float = 2 / 3
 
     holdout_max_delta: float = 0.10
@@ -77,11 +79,21 @@ class Phase2Config:
     kernel: KernelConfig = KernelConfig()
     gates: GatesPhase2 = GatesPhase2()
 
-    # novo: documenta número de controles usados na Phase II
-    n_controls: int = 4
+    # controles usados para F2 (colapso legítimo)
+    collapse_controls: Tuple[str, ...] = (
+        "weekly_blocks",
+        "seasonal_strata",
+        "month_hour_weektype",
+    )
 
-    # seeds usadas nos controles robustos
-    control_seeds: Tuple[int, ...] = (999, 1001, 1002, 1003)
+    # controles adversariais / stress tests
+    stress_controls: Tuple[str, ...] = (
+        "rows_shuffle",
+        "columns_shuffle",
+    )
+
+    # seeds reprodutíveis
+    control_seeds: Tuple[int, ...] = (999, 1001, 1002, 1003, 1004)
 
     results_dir: str = "results/phase2_opsp"
 
